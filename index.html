@@ -1,11 +1,14 @@
 <!DOCTYPE html>
-<html lang="ru">
+<html lang="en">
 
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width,initial-scale=1">
     <meta name="theme-color" content="#000000">
-    <title>Lily</title>
+    <title>For you ✿</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&display=swap" rel="stylesheet">
     <style>
         html,
         body {
@@ -24,11 +27,193 @@
             touch-action: none
         }
 
+        /* ---------- envelope ---------- */
+        #env {
+            position: fixed;
+            left: 50%;
+            top: 48%;
+            width: min(78vw, 360px);
+            aspect-ratio: 1.55;
+            transform: translate(-50%, -50%);
+            perspective: 900px;
+            cursor: pointer;
+            z-index: 5;
+            transition: opacity 1.4s ease, transform 1.8s cubic-bezier(.5, 0, .3, 1);
+            animation: breathe 3.2s ease-in-out infinite;
+            -webkit-tap-highlight-color: transparent
+        }
+
+        @keyframes breathe {
+
+            0%,
+            100% {
+                filter: drop-shadow(0 0 14px rgba(255, 90, 140, .25))
+            }
+
+            50% {
+                filter: drop-shadow(0 0 30px rgba(255, 110, 160, .5))
+            }
+        }
+
+        #env .back,
+        #env .front,
+        #env .flap {
+            position: absolute;
+            inset: 0;
+            border-radius: 6px
+        }
+
+        #env .back {
+            background: linear-gradient(160deg, #3a0d1c, #1c060e);
+            border: 1px solid rgba(255, 185, 205, .35)
+        }
+
+        #env .front {
+            background: linear-gradient(200deg, #4a1226, #24070f);
+            clip-path: polygon(0 0, 50% 54%, 100% 0, 100% 100%, 0 100%);
+            border-bottom: 1px solid rgba(255, 185, 205, .35);
+            z-index: 2
+        }
+
+        #env .flap {
+            bottom: auto;
+            height: 62%;
+            background: linear-gradient(180deg, #5a1830, #300a18);
+            clip-path: polygon(0 0, 100% 0, 50% 100%);
+            transform-origin: top;
+            transition: transform 1s cubic-bezier(.6, 0, .3, 1) .25s;
+            z-index: 3
+        }
+
+        #env .seal {
+            position: absolute;
+            left: 50%;
+            top: 60%;
+            width: 21%;
+            aspect-ratio: 1;
+            transform: translate(-50%, -50%);
+            border-radius: 50%;
+            background: radial-gradient(circle at 35% 30%, #ef5a74, #9a1232 62%, #5e0a1e);
+            box-shadow: 0 2px 10px rgba(0, 0, 0, .6), inset 0 0 0 3px rgba(255, 200, 210, .12);
+            display: grid;
+            place-items: center;
+            color: #ffd9e2;
+            font: 700 clamp(22px, 7vw, 34px)/1 'Caveat', cursive;
+            z-index: 4;
+            transition: opacity .5s ease, transform .5s ease
+        }
+
+        #env .to {
+            position: absolute;
+            left: 0;
+            right: 0;
+            bottom: 10%;
+            text-align: center;
+            color: #ffc9d6;
+            font: 500 clamp(22px, 6.5vw, 30px)/1 'Caveat', cursive;
+            z-index: 4;
+            transition: opacity .5s ease
+        }
+
+        #env .tap {
+            position: absolute;
+            left: 0;
+            right: 0;
+            top: calc(100% + 22px);
+            text-align: center;
+            font: 300 13px/1 Georgia, serif;
+            letter-spacing: .3em;
+            color: rgba(255, 215, 225, .5)
+        }
+
+        #env.open {
+            animation: none
+        }
+
+        #env.open .flap {
+            transform: rotateX(180deg)
+        }
+
+        #env.open .seal {
+            opacity: 0;
+            transform: translate(-50%, -50%) scale(1.4)
+        }
+
+        #env.open .to,
+        #env.open .tap {
+            opacity: 0
+        }
+
+        #env.gone {
+            opacity: 0;
+            transform: translate(-50%, 10vh) scale(.85)
+        }
+
+        /* ---------- handwritten message ---------- */
+        #msg {
+            position: fixed;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            padding: 12vh 6vw 9vh;
+            text-align: center;
+            color: #ffe3ea;
+            font-family: 'Caveat', cursive;
+            background: linear-gradient(transparent, rgba(0, 0, 0, .72) 45%);
+            pointer-events: none;
+            opacity: 0;
+            transition: opacity 1.2s ease
+        }
+
+        #msg.show {
+            opacity: 1
+        }
+
+        #msg .l0 {
+            font-size: clamp(38px, 10vw, 60px);
+            font-weight: 700;
+            color: #ffb3c6;
+            text-shadow: 0 0 18px rgba(255, 90, 140, .55)
+        }
+
+        #msg .l1 {
+            font-size: clamp(24px, 6.4vw, 36px);
+            margin-top: .2em
+        }
+
+        #msg .l2 {
+            font-size: clamp(20px, 5.4vw, 30px);
+            color: #ff9fb8;
+            margin-top: .55em;
+            font-style: italic
+        }
+
+        #msg .l3 {
+            font: 300 clamp(12px, 3.4vw, 15px)/1 Georgia, 'Times New Roman', serif;
+            letter-spacing: .18em;
+            color: rgba(255, 210, 222, .6);
+            margin-top: .7em
+        }
+
+        #msg span {
+            display: inline-block;
+            opacity: 0;
+            filter: blur(6px);
+            transform: translateY(8px);
+            transition: opacity .6s ease, filter .6s ease, transform .6s ease
+        }
+
+        #msg.show span {
+            opacity: 1;
+            filter: blur(0);
+            transform: none
+        }
+
         #hint {
             position: fixed;
             left: 0;
             right: 0;
-            bottom: 5vh;
+            bottom: 3vh;
             text-align: center;
             font: 300 15px/1 Georgia, 'Times New Roman', serif;
             letter-spacing: .25em;
@@ -43,8 +228,25 @@
 
 <body>
     <canvas id="gl"></canvas>
-    <div id="hint">коснись ✿</div>
+    <div id="env">
+        <div class="back"></div>
+        <div class="front"></div>
+        <div class="flap"></div>
+        <div class="seal">М</div>
+        <div class="to"></div>
+        <div class="tap">open</div>
+    </div>
+    <div id="msg"></div>
+    <div id="hint">touch ✿</div>
     <script>
+        // ---------- the card's words: change them here ----------
+        const TO = 'For you';
+        const LINES = [
+            'Mubina,',
+            'these lilies bloomed just for you',
+            '“Believe in your flyness, conquer your shyness.”',
+            '— Kanye West',
+        ];
 
         const TAU = Math.PI * 2;
         const cv = document.getElementById('gl');
@@ -407,19 +609,48 @@ void main(){
         const mouse = { x: 0, y: 0, tx: 0, ty: 0 };
         addEventListener('pointermove', e => { mouse.tx = e.clientX / W * 2 - 1; mouse.ty = e.clientY / H * 2 - 1; });
 
+        // envelope: nothing gathers until it is opened
+        const env = document.getElementById('env'), msg = document.getElementById('msg');
+        env.querySelector('.to').textContent = TO;
+        let opened = false;
+        env.addEventListener('pointerdown', e => {
+            e.stopPropagation();
+            if (opened) return;
+            opened = true; env.classList.add('open');
+            setTimeout(() => env.classList.add('gone'), 1150);
+            setTimeout(() => env.remove(), 3000);
+        });
+
+        // the message appears letter by letter
+        let li = 0;
+        LINES.forEach((line, n) => {
+            const div = document.createElement('div'); div.className = 'l' + n;
+            for (const ch of line) {
+                const s = document.createElement('span');
+                s.textContent = ch === ' ' ? ' ' : ch;
+                s.style.transitionDelay = (li++ * 0.055 + n * 0.5).toFixed(3) + 's';
+                div.appendChild(s);
+            }
+            msg.appendChild(div);
+        });
+
         // tap after the flowers have opened: they close, scatter back into dust and bloom again
         let paused = false, t = 0, story = 0, dir = 1, last = performance.now();
-        addEventListener('pointerdown', () => { if (dir > 0 && story > STORY_END) { dir = -2.6; hint.style.opacity = 0; } });
+        addEventListener('pointerdown', () => {
+            if (dir > 0 && story > STORY_END) { dir = -2.6; hint.style.opacity = 0; msg.classList.remove('show'); }
+        });
         addEventListener('keydown', e => { if (e.key === ' ') { paused = !paused; e.preventDefault(); } });
 
         function frameLoop(now) {
             const raw = (now - last) / 1000, dt = Math.min(0.05, raw); last = now;
             if (!paused) {
-                t += dt; story += Math.min(0.25, raw) * dir;   // story follows real time even on slow devices
+                t += dt;
+                if (opened) story += Math.min(0.25, raw) * dir;   // story follows real time even on slow devices
                 if (dir < 0 && story <= 0) { story = 0; dir = 1; }
                 story = Math.min(story, 1000);
             }
-            if (dir > 0 && story > STORY_END + 2) hint.style.opacity = 1;
+            if (dir > 0 && story > STORY_END + 0.3) msg.classList.add('show');
+            if (dir > 0 && story > STORY_END + 6) hint.style.opacity = 1;
             mouse.x += (mouse.tx - mouse.x) * 0.05; mouse.y += (mouse.ty - mouse.y) * 0.05;
             const ay = Math.sin(t * 0.23) * 0.10 + mouse.x * 0.28, ax = Math.sin(t * 0.17 + 1) * 0.04 + mouse.y * 0.16;
             const cy = Math.cos(ay), sy = Math.sin(ay), cx = Math.cos(ax), sx = Math.sin(ax);
